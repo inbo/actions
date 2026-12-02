@@ -4,7 +4,8 @@ Render a quarto document in a repository.
 
 ## Minimal `quarto.yml`
 
-Place this content in a `.github/workflows/quarto.yml` file
+Place this content in a `.github/workflows/quarto.yml` file.
+Note that you need to update the `path` and `output` settings.
 
 ```yaml
 on:
@@ -15,16 +16,17 @@ on:
 jobs:
   quarto:
     runs-on: ubuntu-24.04
-    name: check-package
+    name: render-quarto
     env:
       RSPM: "https://packagemanager.posit.co/cran/__linux__/noble/latest"
-      QUARTO_SOURCE: "source/report"
-      QUARTO_OUTPUT: "output/report"
     permissions:
       contents: read
     steps:
       - name: "Render quarto"
         uses: inbo/actions/quarto_render@main
+        with:
+          path: "source/report"
+          output: "output/report"
 
    publish:
     name: deploy-gh-pages
@@ -89,11 +91,9 @@ on:
 jobs:
   quarto:
     runs-on: ubuntu-24.04
-    name: check-package
+    name: render-quarto
     env:
       RSPM: "https://packagemanager.posit.co/cran/__linux__/noble/latest"
-      QUARTO_SOURCE: "source/report"
-      QUARTO_OUTPUT: "output/report"
     permissions:
       contents: read
     steps:

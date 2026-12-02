@@ -10,7 +10,7 @@ inputs:
     description: >
       Path where the rendered document will be stored.
       This path is relative to the root of the repository.
-    default: ""
+    default: "."
   extra_repositories:
     description: >
       Additional repositories to use.

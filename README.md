@@ -2,6 +2,9 @@
 
 A set of GitHub actions
 
+- `check_citation`: check the citation information of a repository using [`citeme::update_citations()`](https://github.com/inbo/citeme).
+  Uses the citeme version from `renv.lock` when listed, otherwise the `devel` branch.
+  Only citeme and its dependencies are installed.
 - `check_pkg`: a strict and rigorous check of an R package.
   Based on [`checklist::check_package()`](https://inbo.github.io/checklist/reference/check_package.html).
 - `check_project`: a strict and rigorous check of a project with R, R markdown and Sweave files.

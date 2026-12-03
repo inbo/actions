@@ -57,6 +57,9 @@ jobs:
 - **extra-packages**
     - One or more extra package references to install.
       Separate each reference by newlines or commas for more than one package.
+      This will be passed to `pkg` argument of [pak::pkg_install()](https://pak.r-lib.org/reference/pkg_install.html).
+      You will need to use this for packages (or versions) which are not available via a CRAN-like repository.
+      Other required packages should be installed automatically.
 - **texlive**
     - Additional TeX Live packages to install.
       A space or newline separated list of package names.

@@ -68,6 +68,7 @@ runs:
           any::cyclocomp
           any::pkgdown
           any::renv
+          ${{ inputs.extra-packages }}
 
     - name: "Run custom commands"
       if: inputs.cmd != ''

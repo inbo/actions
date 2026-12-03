@@ -49,7 +49,7 @@ runs:
       shell: bash
 
     - name: "Set up R"
-      uses: r-lib/actions/setup-r@ff9d3a3fd8acec17e91f1d0a1876d95ad60cb519
+      uses: r-lib/actions/setup-r@73ce8628fe8c47fb7ee9598fd6fcbcd40511dd7b
       with:
         r-version: release
         extra-repositories: ${{ inputs.extra_repositories }}
@@ -58,7 +58,7 @@ runs:
       uses: r-lib/actions/setup-pandoc@f50f115c574d8cb2ddc24934af6bed478382b0e7
 
     - name: "Set up R dependencies"
-      uses: r-lib/actions/setup-r-dependencies@2e3959d284a9ed60162f28a0f9891d1150f47f72
+      uses: r-lib/actions/setup-r-dependencies@8efa4208c1e4a4837731d3c22011c7550205df2f
       with:
         extra-packages:
           inbo/citeme@${{ inputs.inbo-branch }}

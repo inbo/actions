@@ -79,5 +79,6 @@ jobs:
             https://inbo.r-universe.dev
           cmd: |
             sudo apt-get install -y libsodium-dev
+            Rscript -e 'install.packages("pak")'
             Rscript -e 'pak::pkg_install("jeroen/sodium")'
 ```

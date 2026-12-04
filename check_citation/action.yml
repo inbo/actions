@@ -1,0 +1,79 @@
+name: "Check citation information"
+description: >
+  Check the citation information of a repository with citeme::update_citations().
+  Uses the citeme version from renv.lock when available, otherwise the devel branch.
+inputs:
+  path:
+    description: >
+      Which path must be checked. This path is relative to the root of the repository.
+    default: "."
+  extra_repositories:
+    description: >
+      Additional repositories to use. A space separated list of URLs.
+    default: "https://cranhaven.r-universe.dev https://inbo.r-universe.dev"
+  fail:
+    description: >
+      When should the check fail: "error", "warning" or "note".
+    default: "note"
+  ignore:
+    description: >
+      Paths to ignore, relative to `path`. One path or glob pattern per line.
+      Requires a recent citeme version.
+    default: ""
+
+runs:
+
+  using: "composite"
+  steps:
+
+    - name: "Check out code"
+      uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+
+    - name: "Install system dependencies"
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          git libcurl4-openssl-dev libssl-dev libgit2-dev libxml2-dev libicu-dev
+      shell: bash
+
+    - name: "Set up R"
+      uses: r-lib/actions/setup-r@73ce8628fe8c47fb7ee9598fd6fcbcd40511dd7b
+      with:
+        r-version: release
+        extra-repositories: ${{ inputs.extra_repositories }}
+
+    - name: "Check citation"
+      working-directory: ${{ inputs.path }}
+      run: |
+        install.packages(c("pak", "jsonlite"), repos = "https://cloud.r-project.org/")
+        ref <- "inbo/citeme@devel"
+        if (file.exists("renv.lock")) {
+          lock <- jsonlite::read_json("renv.lock")
+          ct <- lock$Packages$citeme
+          if (!is.null(ct)) {
+            ref <- if (!is.null(ct$RemoteSha)) {
+              sprintf("%s/%s@%s", ct$RemoteUsername, ct$RemoteRepo, ct$RemoteSha)
+            } else {
+              sprintf("citeme@%s", ct$Version)
+            }
+          }
+        }
+        cat("Installing", ref, "\n")
+        pak::pkg_install(ref, dependencies = NA)
+        cat("Running citeme::update_citations()...\n")
+        args <- list(fail = Sys.getenv("CITEME_FAIL"))
+        ignore <- trimws(strsplit(Sys.getenv("CITEME_IGNORE"), "\n")[[1]])
+        ignore <- ignore[ignore != ""]
+        # only pass ignore when set, older citeme versions lack this argument
+        if (length(ignore) > 0) {
+          cat("Ignoring:", paste(ignore, collapse = ", "), "\n")
+          args$ignore <- ignore
+        }
+        do.call(citeme::update_citations, args)
+      shell: Rscript --no-init-file {0}
+      env:
+        CITEME_FAIL: ${{ inputs.fail }}
+        CITEME_IGNORE: ${{ inputs.ignore }}
+        GITHUB_PAT: ${{ github.token }}
+        R_DOWNLOAD_FILE_METHOD: libcurl
+        RENV_CONFIG_AUTOLOADER_ENABLED: "false"

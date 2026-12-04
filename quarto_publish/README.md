@@ -4,7 +4,8 @@ Update the `gh-pages branch with the rendered output.
 
 ## Minimal `quarto.yml`
 
-Place this content in a `.github/workflows/quarto.yml` file
+Place this content in a `.github/workflows/quarto.yml` file.
+Note that you need to update the `path` and `output` settings.
 
 ```yaml
 on:
@@ -15,16 +16,17 @@ on:
 jobs:
   quarto:
     runs-on: ubuntu-24.04
-    name: check-package
+    name: render-quarto
     env:
       RSPM: "https://packagemanager.posit.co/cran/__linux__/noble/latest"
-      QUARTO_SOURCE: "source/report"
-      QUARTO_OUTPUT: "output/report"
     permissions:
       contents: read
     steps:
       - name: "Render quarto"
         uses: inbo/actions/quarto_render@main
+        with:
+          path: "source/report"
+          output: "output/report"
 
   publish:
     name: deploy-gh-pages
@@ -55,6 +57,9 @@ jobs:
 - **extra-packages**
     - One or more extra package references to install.
       Separate each reference by newlines or commas for more than one package.
+      This will be passed to `pkg` argument of [pak::pkg_install()](https://pak.r-lib.org/reference/pkg_install.html).
+      You will need to use this for packages (or versions) which are not available via a CRAN-like repository.
+      Other required packages should be installed automatically.
 - **texlive**
     - Additional TeX Live packages to install.
       A space or newline separated list of package names.
@@ -89,11 +94,9 @@ on:
 jobs:
   quarto:
     runs-on: ubuntu-24.04
-    name: check-package
+    name: quarto-render
     env:
       RSPM: "https://packagemanager.posit.co/cran/__linux__/noble/latest"
-      QUARTO_SOURCE: "source/report"
-      QUARTO_OUTPUT: "output/report"
     permissions:
       contents: read
     steps:

@@ -1,8 +1,8 @@
 # check_pkg
 
-This Github action runs `checklist::check_package()` and fails when it encounters linters or other problems in the code.
+This Github action runs [`checklist::check_package()`](https://inbo.github.io/checklist/reference/check_package.html) and fails when it encounters linters or other problems in the code.
 
-Add a `checklist_pkg.yml` file like the examples below to the `.github/workflows` folder of your project.
+Activate the `checklist` machinery by running [`checklist::setup_package()`](https://inbo.github.io/checklist/reference/setup_package.html).
 
 ## Minimal `checklist_pkg.yml`
 
@@ -48,6 +48,11 @@ jobs:
   The other relevant option is `devel`.
   Note that the same branch is used for both packages.
   Using a non-existing branch will result in a failure.
+- **extra-packages** lists one or more extra package references to install.
+  Separate each reference by newlines or commas for more than one package.
+  This will be passed to `pkg` argument of [pak::pkg_install()](https://pak.r-lib.org/reference/pkg_install.html).
+  You will need to use this for packages (or versions) which are not available via a CRAN-like repository.
+  Other required packages should be installed automatically.
 
 ## `checklist_pkg.yml` with options set.
 
@@ -76,6 +81,8 @@ jobs:
           extra_repositories: |
             https://cranhaven.r-universe.dev
             https://inbo.r-universe.dev
+          extra-packages: |
+            inbo/INBOtheme
           cmd: |
             sudo apt-get install -y libsodium-dev
             Rscript -e 'pak::pkg_install("jeroen/sodium")'

@@ -1,9 +1,9 @@
 # check_deploy
 
 This Github action deploys the pkgdown site of an R package to GitHub Pages.
-This requires to run `checklist::check_package()` first.
+This requires to run the [`check_pkg`](../check_pkg/README.md) action first.
 
-Add a `checklist_pkg.yml` file like the examples below to the `.github/workflows` folder of your project.
+Activate the `checklist` machinery by running [`checklist::setup_package()`](https://inbo.github.io/checklist/reference/setup_package.html).
 
 ## Minimal `checklist_pkg.yml`
 

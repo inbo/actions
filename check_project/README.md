@@ -1,6 +1,7 @@
 # check_project
 
-This GitHub action runs `checklist::check_project()` and fails when it encounters problems in the code.
+This GitHub action runs [`checklist::check_project()`](https://inbo.github.io/checklist/reference/check_project.html) and fails when it encounters problems in the code.
+Activate the `checklist` machinery by running [`checklist::setup_project()`](https://inbo.github.io/checklist/reference/setup_project.html).
 
 ## Usage
 
@@ -79,5 +80,6 @@ jobs:
             https://inbo.r-universe.dev
           cmd: |
             sudo apt-get install -y libsodium-dev
+            Rscript -e 'install.packages("pak")'
             Rscript -e 'pak::pkg_install("jeroen/sodium")'
 ```

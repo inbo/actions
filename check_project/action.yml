@@ -16,6 +16,7 @@ inputs:
       This can be used to set up the environment or install additional dependencies which are not available in a CRAN like repository.
       For example, to install a system library and a package from GitHub:
         sudo apt-get install -y libsodium-dev
+        Rscript -e 'install.packages("pak")'
         Rscript -e 'pak::pkg_install("jeroen/sodium")'
     default: ""
 
@@ -44,7 +45,7 @@ runs:
       shell: bash
 
     - name: "Set up R"
-      uses: r-lib/actions/setup-r@ff9d3a3fd8acec17e91f1d0a1876d95ad60cb519
+      uses: r-lib/actions/setup-r@73ce8628fe8c47fb7ee9598fd6fcbcd40511dd7b
       with:
         r-version: ${{ steps.check-renv.outputs.has_renv == 'true' && 'renv' || 'release' }}
         extra-repositories: ${{ inputs.extra_repositories }}
@@ -60,9 +61,9 @@ runs:
     - name: "Check R Project"
       run: |
         setwd("${{ inputs.path }}")
-        install.packages("renv")
         if (file.exists("renv.lock")) {
           cat("Restoring the R packages in renv.lock...\n")
+          install.packages("renv")
           renv::restore()
         }
         version <- tryCatch(

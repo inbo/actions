@@ -7,6 +7,11 @@ The action installs only citeme and its dependencies, never the packages of the 
 When `renv.lock` lists citeme, that version is used.
 Otherwise the `devel` branch of [inbo/citeme](https://github.com/inbo/citeme) is installed.
 
+**CAUTION**
+
+The checks in this GitHub Actions are included in the [`check_pkg`](../check_pkg/README.md) and [`check_project`](../check_project/README.md) actions.
+This action is intended for projects that only require [`citeme`](https://inbo.github.io/citeme) and don't require [`checklist`](https://inbo.github.io/checklist).
+
 ## Minimal example
 
 ```yaml

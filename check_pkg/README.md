@@ -48,7 +48,7 @@ jobs:
   The other relevant option is `devel`.
   Note that the same branch is used for both packages.
   Using a non-existing branch will result in a failure.
-- **extra-packages** listes one or more extra package references to install.
+- **extra-packages** lists one or more extra package references to install.
   Separate each reference by newlines or commas for more than one package.
   This will be passed to `pkg` argument of [pak::pkg_install()](https://pak.r-lib.org/reference/pkg_install.html).
   You will need to use this for packages (or versions) which are not available via a CRAN-like repository.
